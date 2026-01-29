@@ -1,0 +1,1438 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>MV Estética | Painel Administrativo</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600&family=Roboto:wght@300;400;500&display=swap');
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: radial-gradient(circle at top, #1a1a1a, #000);
+    color: #fff;
+    font-family: 'Roboto', sans-serif;
+}
+
+header {
+    background: linear-gradient(90deg, #000, #1a1a1a);
+    padding: 25px;
+    border-bottom: 3px solid #c40000;
+    text-align: center;
+}
+
+header h1 {
+    font-family: 'Orbitron', sans-serif;
+    color: #ff1a1a;
+    margin: 0;
+    letter-spacing: 2px;
+}
+
+header p {
+    color: #bbb;
+    margin-top: 5px;
+}
+
+main {
+    max-width: 1200px;
+    margin: 30px auto;
+    padding: 20px;
+}
+
+.section {
+    background: linear-gradient(145deg, #111, #1b1b1b);
+    padding: 25px;
+    margin-bottom: 30px;
+    border-radius: 12px;
+    box-shadow: 0 0 25px rgba(196,0,0,0.15);
+}
+
+.section h2 {
+    margin-top: 0;
+    color: #ff2a2a;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 18px;
+}
+
+.form-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.form-group div {
+    flex: 1;
+    min-width: 220px;
+}
+
+label {
+    font-size: 13px;
+    color: #ccc;
+}
+
+input, textarea, select {
+    width: 100%;
+    padding: 12px;
+    background-color: #000;
+    border: 1px solid #333;
+    border-radius: 6px;
+    color: #fff;
+    margin-top: 5px;
+}
+
+input:focus, textarea:focus, select:focus {
+    outline: none;
+    border-color: #ff2a2a;
+    box-shadow: 0 0 10px rgba(255,42,42,0.4);
+}
+
+textarea {
+    resize: vertical;
+    min-height: 90px;
+}
+
+.btn {
+    background: linear-gradient(90deg, #c40000, #ff2a2a);
+    border: none;
+    color: #fff;
+    padding: 16px 35px;
+    font-size: 16px;
+    border-radius: 30px;
+    cursor: pointer;
+    margin-top: 20px;
+    font-family: 'Orbitron', sans-serif;
+}
+
+.btn:hover {
+    box-shadow: 0 0 20px rgba(255,42,42,0.6);
+}
+
+.btn-edit {
+    background: linear-gradient(90deg, #0066cc, #0088ff);
+    padding: 8px 16px;
+    font-size: 14px;
+    margin-right: 5px;
+}
+
+.btn-complete {
+    background: linear-gradient(90deg, #00aa00, #00cc44);
+    padding: 8px 16px;
+    font-size: 14px;
+}
+
+.btn-print {
+    background: linear-gradient(90deg, #666666, #888888);
+    padding: 8px 16px;
+    font-size: 14px;
+}
+
+.btn-small {
+    padding: 8px 16px;
+    font-size: 14px;
+    border-radius: 20px;
+    font-family: 'Roboto', sans-serif;
+}
+
+/* STATUS */
+.status {
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+    display: inline-block;
+    min-width: 100px;
+    text-align: center;
+}
+
+.agendado {
+    background: #ff9800;
+    color: #000;
+}
+
+.andamento {
+    background: #2196f3;
+    color: #fff;
+}
+
+.concluido {
+    background: #4caf50;
+    color: #000;
+}
+
+.atrasado {
+    background: #ff4444;
+    color: #fff;
+}
+
+/* TABELA */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+th, td {
+    padding: 14px;
+    text-align: left;
+    border-bottom: 1px solid #333;
+}
+
+th {
+    color: #ff2a2a;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 13px;
+}
+
+tr:hover {
+    background-color: rgba(255,42,42,0.05);
+}
+
+tr.atrasado-row {
+    background-color: rgba(255,68,68,0.1);
+}
+
+tr.atrasado-row:hover {
+    background-color: rgba(255,68,68,0.15);
+}
+
+td .time-info {
+    font-size: 12px;
+    color: #aaa;
+    display: block;
+}
+
+td .actual-time {
+    color: #4caf50;
+    font-weight: bold;
+}
+
+td .previsao-time {
+    color: #ff9800;
+    font-weight: bold;
+}
+
+td .atrasado-time {
+    color: #ff4444;
+    font-weight: bold;
+}
+
+.actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    color: #777;
+    font-size: 13px;
+}
+
+/* GRUPOS ESPECIAIS */
+.time-group {
+    background: rgba(0,0,0,0.3);
+    padding: 15px;
+    border-radius: 8px;
+    margin: 15px 0;
+}
+
+.time-group h3 {
+    color: #ff2a2a;
+    margin-top: 0;
+    font-size: 14px;
+    font-family: 'Orbitron', sans-serif;
+}
+
+.time-row {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.time-row div {
+    flex: 1;
+    min-width: 180px;
+}
+
+/* INDICADOR DE ATRASO */
+.atraso-indicator {
+    display: inline-block;
+    background: #ff4444;
+    color: white;
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-size: 11px;
+    margin-left: 5px;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% { opacity: 1; }
+    50% { opacity: 0.7; }
+    100% { opacity: 1; }
+}
+
+/* ESTILOS PARA IMPRESSÃO */
+@media print {
+    body * {
+        visibility: hidden;
+    }
+    
+    .printable, .printable * {
+        visibility: visible;
+    }
+    
+    .printable {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        background: white;
+        color: black;
+        font-family: Arial, sans-serif;
+        padding: 20px;
+        font-size: 14px;
+    }
+    
+    .no-print {
+        display: none !important;
+    }
+}
+
+/* ESTILOS DO COMPROVANTE IMPRIMÍVEL */
+.comprovante {
+    width: 100%;
+    max-width: 800px;
+    margin: 0 auto;
+    background: white;
+    color: black;
+    padding: 25px;
+    border: 2px solid #000;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+.comprovante-header {
+    text-align: center;
+    border-bottom: 3px solid #ff0000;
+    padding-bottom: 15px;
+    margin-bottom: 20px;
+}
+
+.comprovante-header h1 {
+    color: #ff0000;
+    font-size: 24px;
+    margin: 0 0 5px 0;
+}
+
+.comprovante-header h2 {
+    color: #333;
+    font-size: 18px;
+    margin: 0 0 10px 0;
+}
+
+.comprovante-header p {
+    color: #666;
+    margin: 3px 0;
+    font-size: 12px;
+}
+
+.info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.info-box {
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    padding: 15px;
+    background: #f9f9f9;
+}
+
+.info-box h3 {
+    color: #ff0000;
+    border-bottom: 1px solid #ddd;
+    padding-bottom: 8px;
+    margin: 0 0 10px 0;
+    font-size: 16px;
+}
+
+.info-row {
+    display: flex;
+    margin-bottom: 6px;
+}
+
+.info-label {
+    font-weight: bold;
+    width: 130px;
+    min-width: 130px;
+    color: #333;
+}
+
+.info-value {
+    flex: 1;
+    color: #000;
+}
+
+.terms-box {
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    padding: 15px;
+    background: #f9f9f9;
+    margin-bottom: 15px;
+    font-size: 12px;
+}
+
+.terms-box h3 {
+    color: #ff0000;
+    border-bottom: 1px solid #ddd;
+    padding-bottom: 8px;
+    margin: 0 0 10px 0;
+    font-size: 16px;
+}
+
+.comprovante-footer {
+    text-align: center;
+    margin-top: 20px;
+    padding-top: 15px;
+    border-top: 2px dashed #000;
+    font-size: 12px;
+    color: #666;
+}
+
+.assinatura {
+    margin-top: 30px;
+}
+
+.assinatura-line {
+    width: 300px;
+    border-top: 1px solid #000;
+    margin: 15px auto 5px auto;
+    padding-top: 5px;
+    text-align: center;
+}
+
+/* BOTÕES DE CONTROLE */
+.control-buttons {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin: 20px 0;
+    padding: 15px;
+    background: rgba(0,0,0,0.2);
+    border-radius: 8px;
+}
+
+.print-control {
+    background: linear-gradient(90deg, #666666, #888888);
+    padding: 10px 20px;
+    font-size: 14px;
+}
+
+.print-control:hover {
+    background: linear-gradient(90deg, #888888, #aaaaaa);
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>MV ESTÉTICA</h1>
+    <p>Sistema Inteligente de Agendamento & Controle</p>
+</header>
+
+<main>
+
+<!-- CONTROLES DE IMPRESSÃO -->
+<div class="control-buttons no-print">
+    <button class="btn print-control" onclick="imprimirFormularioAtual()">
+        📋 Imprimir Dados Atuais
+    </button>
+</div>
+
+<!-- CADASTRO -->
+<div class="section">
+<h2>📅 Novo Agendamento</h2>
+
+<div class="form-group">
+<div>
+<label>Nome do Cliente</label>
+<input type="text" id="clienteNome" placeholder="Ex: João Silva">
+</div>
+<div>
+<label>Telefone</label>
+<input type="text" id="clienteTelefone" placeholder="(11) 99999-9999">
+</div>
+<div>
+<label>Rua</label>
+<input type="text" id="clienteRua" placeholder="Rua das Flores">
+</div>
+<div>
+<label>Número</label>
+<input type="text" id="clienteNumero" placeholder="123">
+</div>
+<div>
+<label>Bairro</label>
+<input type="text" id="clienteBairro" placeholder="Centro">
+</div>
+</div>
+
+<br>
+
+<div class="form-group">
+<div>
+<label>Marca</label>
+<input type="text" id="veiculoMarca" placeholder="Volkswagen">
+</div>
+<div>
+<label>Modelo</label>
+<input type="text" id="veiculoModelo" placeholder="Gol">
+</div>
+<div>
+<label>Ano</label>
+<input type="number" id="veiculoAno" placeholder="2020">
+</div>
+<div>
+<label>Cor</label>
+<input type="text" id="veiculoCor" placeholder="Preto">
+</div>
+</div>
+
+<br>
+
+<label>🧽 Serviço (descrição livre)</label>
+<textarea id="servicoDescricao" placeholder="Ex: Higienização interna completa com extração e atenção especial nos bancos."></textarea>
+
+<div class="time-group">
+<h3>🕒 Controle de Entrada</h3>
+<div class="time-row">
+    <div>
+        <label>Data de Entrada</label>
+        <input type="date" id="dataEntrada">
+    </div>
+    <div>
+        <label>Hora de Entrada</label>
+        <input type="time" id="horaEntrada">
+    </div>
+</div>
+</div>
+
+<div class="time-group">
+<h3>📅 Previsão de Entrega</h3>
+<div class="time-row">
+    <div>
+        <label>Data Prevista</label>
+        <input type="date" id="dataPrevisao">
+    </div>
+    <div>
+        <label>Horário Previsto</label>
+        <input type="time" id="horarioPrevisao">
+    </div>
+</div>
+</div>
+
+<br>
+
+<div class="form-group">
+<div>
+<label>Status</label>
+<select id="status">
+<option value="agendado">Agendado</option>
+<option value="andamento">Em andamento</option>
+<option value="concluido">Concluído</option>
+</select>
+</div>
+<div>
+<label>Data/Hora Real de Entrega</label>
+<input type="datetime-local" id="entregaReal">
+</div>
+</div>
+
+<br>
+
+<div class="form-group">
+<div>
+<label>Forma de Pagamento</label>
+<select id="pagamentoForma">
+<option>Dinheiro</option>
+<option>Cartão</option>
+<option>Pix</option>
+</select>
+</div>
+<div>
+<label>Valor (R$)</label>
+<input type="number" id="valor" placeholder="150.00" step="0.01">
+</div>
+</div>
+
+<div class="form-group">
+<div>
+<label>Observações</label>
+<textarea id="observacoes" placeholder="Observações importantes..."></textarea>
+</div>
+</div>
+
+<button class="btn no-print" onclick="salvarAgendamento()">Salvar Agendamento</button>
+<button class="btn no-print" onclick="salvarEImprimir()" style="margin-left: 10px; background: linear-gradient(90deg, #666666, #888888);">
+    💾 Salvar e Imprimir
+</button>
+</div>
+
+<!-- LISTA -->
+<div class="section">
+<h2>📊 Agendamentos</h2>
+
+<table id="tabelaAgendamentos">
+<thead>
+<tr>
+<th>Cliente</th>
+<th>Veículo</th>
+<th>Entrada</th>
+<th>Previsão</th>
+<th>Entrega Real</th>
+<th>Status</th>
+<th class="no-print">Ações</th>
+</tr>
+</thead>
+
+<tbody id="listaAgendamentos">
+<!-- Os agendamentos serão carregados aqui pelo JavaScript -->
+</tbody>
+</table>
+</div>
+
+</main>
+
+<footer class="no-print">
+© 2026 • MV Estética • Tecnologia aplicada à estética automotiva
+</footer>
+
+<script>
+// Array para armazenar os agendamentos
+let agendamentos = [
+    {
+        id: 1,
+        cliente: "João Silva",
+        telefone: "(11) 99999-8888",
+        endereco: "Rua A, 123 - Centro",
+        veiculo: "Gol • Preto • 2020",
+        servico: "Higienização interna completa",
+        dataEntrada: "25/01/2026",
+        horaEntrada: "09:00",
+        dataPrevisao: "25/01/2026",
+        horarioPrevisao: "12:00",
+        entregaReal: "",
+        status: "agendado",
+        pagamento: "Pix",
+        valor: "150.00",
+        observacoes: "Cliente preferencial - Atender com prioridade",
+        dataAgendamento: "24/01/2026 14:30"
+    },
+    {
+        id: 2,
+        cliente: "Maria Santos",
+        telefone: "(11) 97777-6666",
+        endereco: "Av. B, 456 - Jardins",
+        veiculo: "Civic • Branco • 2022",
+        servico: "Polimento completo + cera",
+        dataEntrada: "24/01/2026",
+        horaEntrada: "10:00",
+        dataPrevisao: "24/01/2026",
+        horarioPrevisao: "16:00",
+        entregaReal: "24/01/2026 15:45",
+        status: "andamento",
+        pagamento: "Cartão",
+        valor: "300.00",
+        observacoes: "Cuidado com os arranhões na porta direita",
+        dataAgendamento: "23/01/2026 10:15"
+    }
+];
+
+// Função para criar o comprovante HTML
+function criarComprovanteHTML(agendamento) {
+    const agora = new Date();
+    const dataImpressao = agora.toLocaleDateString('pt-BR');
+    const horaImpressao = agora.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+    
+    return `
+        <div class="comprovante printable">
+            <div class="comprovante-header">
+                <h1>MV ESTÉTICA AUTOMOTIVA</h1>
+                <h2>COMPROVANTE DE AGENDAMENTO</h2>
+                <p>Endereço: Rua Principal, 123 - Centro - São Paulo/SP</p>
+                <p>Telefone: (11) 3333-4444 | WhatsApp: (11) 99999-8888</p>
+                <p>Email: contato@mvestetica.com.br</p>
+            </div>
+            
+            <div class="info-grid">
+                <div class="info-box">
+                    <h3>DADOS DO CLIENTE</h3>
+                    <div class="info-row">
+                        <div class="info-label">Nome:</div>
+                        <div class="info-value">${agendamento.cliente}</div>
+                    </div>
+                    <div class="info-row">
+                        <div class="info-label">Telefone:</div>
+                        <div class="info-value">${agendamento.telefone}</div>
+                    </div>
+                    <div class="info-row">
+                        <div class="info-label">Endereço:</div>
+                        <div class="info-value">${agendamento.endereco}</div>
+                    </div>
+                    <div class="info-row">
+                        <div class="info-label">Nº Agendamento:</div>
+                        <div class="info-value">#${agendamento.id.toString().padStart(4, '0')}</div>
+                    </div>
+                </div>
+                
+                <div class="info-box">
+                    <h3>DADOS DO VEÍCULO</h3>
+                    <div class="info-row">
+                        <div class="info-label">Veículo:</div>
+                        <div class="info-value">${agendamento.veiculo}</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="info-grid">
+                <div class="info-box">
+                    <h3>DETALHES DO SERVIÇO</h3>
+                    <div class="info-row">
+                        <div class="info-label">Serviço:</div>
+                        <div class="info-value">${agendamento.servico}</div>
+                    </div>
+                    <div class="info-row">
+                        <div class="info-label">Valor:</div>
+                        <div class="info-value">R$ ${parseFloat(agendamento.valor).toFixed(2).replace('.', ',')}</div>
+                    </div>
+                    <div class="info-row">
+                        <div class="info-label">Forma de Pagamento:</div>
+                        <div class="info-value">${agendamento.pagamento}</div>
+                    </div>
+                </div>
+                
+                <div class="info-box">
+                    <h3>CONTROLE DE HORÁRIOS</h3>
+                    <div class="info-row">
+                        <div class="info-label">Data Entrada:</div>
+                        <div class="info-value">${agendamento.dataEntrada}</div>
+                    </div>
+                    <div class="info-row">
+                        <div class="info-label">Hora Entrada:</div>
+                        <div class="info-value">${agendamento.horaEntrada}</div>
+                    </div>
+                    <div class="info-row">
+                        <div class="info-label">Previsão Entrega:</div>
+                        <div class="info-value">${agendamento.dataPrevisao} às ${agendamento.horarioPrevisao}</div>
+                    </div>
+                    ${agendamento.entregaReal ? `
+                    <div class="info-row">
+                        <div class="info-label">Entrega Real:</div>
+                        <div class="info-value">${agendamento.entregaReal}</div>
+                    </div>
+                    ` : ''}
+                </div>
+            </div>
+            
+            <div class="info-box">
+                <h3>STATUS E OBSERVAÇÕES</h3>
+                <div class="info-row">
+                    <div class="info-label">Status:</div>
+                    <div class="info-value">
+                        ${agendamento.status === 'agendado' ? 'AGENDADO' : 
+                          agendamento.status === 'andamento' ? 'EM ANDAMENTO' : 'CONCLUÍDO'}
+                    </div>
+                </div>
+                ${agendamento.observacoes ? `
+                <div class="info-row">
+                    <div class="info-label">Observações:</div>
+                    <div class="info-value">${agendamento.observacoes}</div>
+                </div>
+                ` : ''}
+            </div>
+            
+            <div class="terms-box">
+                <h3>TERMOS E CONDIÇÕES</h3>
+                <p>1. O veículo será entregue limpo e higienizado conforme combinado.</p>
+                <p>2. Em caso de atraso, entraremos em contato previamente.</p>
+                <p>3. Pagamento deve ser realizado no ato da retirada do veículo.</p>
+                <p>4. A empresa não se responsabiliza por objetos de valor deixados no veículo.</p>
+                <p>5. Este comprovante deve ser apresentado no dia do serviço.</p>
+            </div>
+            
+            <div class="comprovante-footer">
+                <div class="assinatura">
+                    <p>Concordo com os termos e condições acima:</p>
+                    <div class="assinatura-line">
+                        Assinatura do Cliente
+                    </div>
+                </div>
+                
+                <p>Comprovante emitido em: ${dataImpressao} às ${horaImpressao}</p>
+                <p>MV Estética Automotiva • CNPJ: 12.345.678/0001-90</p>
+                <p>Este documento é válido como comprovante de agendamento</p>
+            </div>
+        </div>
+    `;
+}
+
+// Função para imprimir um cliente específico
+function imprimirCliente(id) {
+    const agendamento = agendamentos.find(a => a.id === id);
+    if (!agendamento) {
+        alert('Agendamento não encontrado!');
+        return;
+    }
+    
+    // Criar uma nova janela para impressão
+    const janelaImpressao = window.open('', '_blank', 'width=800,height=600');
+    
+    // Escrever o conteúdo na nova janela
+    janelaImpressao.document.write(`
+        <!DOCTYPE html>
+        <html>
+        <head>
+            <title>Comprovante - ${agendamento.cliente}</title>
+            <style>
+                body {
+                    font-family: Arial, sans-serif;
+                    margin: 0;
+                    padding: 20px;
+                    background: white;
+                    color: black;
+                    font-size: 14px;
+                }
+                
+                .comprovante {
+                    width: 100%;
+                    max-width: 800px;
+                    margin: 0 auto;
+                    background: white;
+                    color: black;
+                    padding: 25px;
+                    border: 2px solid #000;
+                }
+                
+                .comprovante-header {
+                    text-align: center;
+                    border-bottom: 3px solid #ff0000;
+                    padding-bottom: 15px;
+                    margin-bottom: 20px;
+                }
+                
+                .comprovante-header h1 {
+                    color: #ff0000;
+                    font-size: 24px;
+                    margin: 0 0 5px 0;
+                }
+                
+                .comprovante-header h2 {
+                    color: #333;
+                    font-size: 18px;
+                    margin: 0 0 10px 0;
+                }
+                
+                .comprovante-header p {
+                    color: #666;
+                    margin: 3px 0;
+                    font-size: 12px;
+                }
+                
+                .info-grid {
+                    display: grid;
+                    grid-template-columns: 1fr 1fr;
+                    gap: 15px;
+                    margin-bottom: 15px;
+                }
+                
+                .info-box {
+                    border: 1px solid #ccc;
+                    border-radius: 5px;
+                    padding: 15px;
+                    background: #f9f9f9;
+                }
+                
+                .info-box h3 {
+                    color: #ff0000;
+                    border-bottom: 1px solid #ddd;
+                    padding-bottom: 8px;
+                    margin: 0 0 10px 0;
+                    font-size: 16px;
+                }
+                
+                .info-row {
+                    display: flex;
+                    margin-bottom: 6px;
+                }
+                
+                .info-label {
+                    font-weight: bold;
+                    width: 130px;
+                    min-width: 130px;
+                    color: #333;
+                }
+                
+                .info-value {
+                    flex: 1;
+                    color: #000;
+                }
+                
+                .terms-box {
+                    border: 1px solid #ccc;
+                    border-radius: 5px;
+                    padding: 15px;
+                    background: #f9f9f9;
+                    margin-bottom: 15px;
+                    font-size: 12px;
+                }
+                
+                .terms-box h3 {
+                    color: #ff0000;
+                    border-bottom: 1px solid #ddd;
+                    padding-bottom: 8px;
+                    margin: 0 0 10px 0;
+                    font-size: 16px;
+                }
+                
+                .comprovante-footer {
+                    text-align: center;
+                    margin-top: 20px;
+                    padding-top: 15px;
+                    border-top: 2px dashed #000;
+                    font-size: 12px;
+                    color: #666;
+                }
+                
+                .assinatura {
+                    margin-top: 30px;
+                }
+                
+                .assinatura-line {
+                    width: 300px;
+                    border-top: 1px solid #000;
+                    margin: 15px auto 5px auto;
+                    padding-top: 5px;
+                    text-align: center;
+                }
+                
+                @media print {
+                    body {
+                        padding: 0;
+                    }
+                    
+                    .comprovante {
+                        border: none;
+                        padding: 15px;
+                    }
+                }
+            </style>
+        </head>
+        <body>
+            ${criarComprovanteHTML(agendamento)}
+            <script>
+                // Aguardar carregamento e imprimir
+                window.onload = function() {
+                    setTimeout(function() {
+                        window.print();
+                        setTimeout(function() {
+                            window.close();
+                        }, 500);
+                    }, 500);
+                };
+            <\/script>
+        </body>
+        </html>
+    `);
+    
+    janelaImpressao.document.close();
+}
+
+// Função para imprimir o formulário atual
+function imprimirFormularioAtual() {
+    // Verificar se há dados no formulário
+    const cliente = document.getElementById('clienteNome').value;
+    if (!cliente) {
+        alert('Preencha os dados do cliente primeiro!');
+        return;
+    }
+    
+    // Criar objeto temporário com dados do formulário
+    const agendamentoTemporario = {
+        id: agendamentos.length + 1,
+        cliente: document.getElementById('clienteNome').value,
+        telefone: document.getElementById('clienteTelefone').value,
+        endereco: `${document.getElementById('clienteRua').value}, ${document.getElementById('clienteNumero').value} - ${document.getElementById('clienteBairro').value}`,
+        veiculo: `${document.getElementById('veiculoMarca').value} • ${document.getElementById('veiculoModelo').value} • ${document.getElementById('veiculoAno').value} • ${document.getElementById('veiculoCor').value}`,
+        servico: document.getElementById('servicoDescricao').value,
+        dataEntrada: formatarDataBR(document.getElementById('dataEntrada').value),
+        horaEntrada: document.getElementById('horaEntrada').value,
+        dataPrevisao: formatarDataBR(document.getElementById('dataPrevisao').value),
+        horarioPrevisao: document.getElementById('horarioPrevisao').value,
+        entregaReal: document.getElementById('entregaReal').value ? formatarDataHoraBR(document.getElementById('entregaReal').value) : '',
+        status: document.getElementById('status').value,
+        pagamento: document.getElementById('pagamentoForma').value,
+        valor: document.getElementById('valor').value,
+        observacoes: document.getElementById('observacoes').value,
+        dataAgendamento: new Date().toLocaleString('pt-BR')
+    };
+    
+    // Abrir janela para impressão
+    const janelaImpressao = window.open('', '_blank', 'width=800,height=600');
+    
+    // Escrever o conteúdo na nova janela
+    janelaImpressao.document.write(`
+        <!DOCTYPE html>
+        <html>
+        <head>
+            <title>Comprovante - ${agendamentoTemporario.cliente}</title>
+            <style>
+                body {
+                    font-family: Arial, sans-serif;
+                    margin: 0;
+                    padding: 20px;
+                    background: white;
+                    color: black;
+                    font-size: 14px;
+                }
+                
+                .comprovante {
+                    width: 100%;
+                    max-width: 800px;
+                    margin: 0 auto;
+                    background: white;
+                    color: black;
+                    padding: 25px;
+                    border: 2px solid #000;
+                }
+                
+                .comprovante-header {
+                    text-align: center;
+                    border-bottom: 3px solid #ff0000;
+                    padding-bottom: 15px;
+                    margin-bottom: 20px;
+                }
+                
+                .comprovante-header h1 {
+                    color: #ff0000;
+                    font-size: 24px;
+                    margin: 0 0 5px 0;
+                }
+                
+                .comprovante-header h2 {
+                    color: #333;
+                    font-size: 18px;
+                    margin: 0 0 10px 0;
+                }
+                
+                .comprovante-header p {
+                    color: #666;
+                    margin: 3px 0;
+                    font-size: 12px;
+                }
+                
+                .info-grid {
+                    display: grid;
+                    grid-template-columns: 1fr 1fr;
+                    gap: 15px;
+                    margin-bottom: 15px;
+                }
+                
+                .info-box {
+                    border: 1px solid #ccc;
+                    border-radius: 5px;
+                    padding: 15px;
+                    background: #f9f9f9;
+                }
+                
+                .info-box h3 {
+                    color: #ff0000;
+                    border-bottom: 1px solid #ddd;
+                    padding-bottom: 8px;
+                    margin: 0 0 10px 0;
+                    font-size: 16px;
+                }
+                
+                .info-row {
+                    display: flex;
+                    margin-bottom: 6px;
+                }
+                
+                .info-label {
+                    font-weight: bold;
+                    width: 130px;
+                    min-width: 130px;
+                    color: #333;
+                }
+                
+                .info-value {
+                    flex: 1;
+                    color: #000;
+                }
+                
+                .terms-box {
+                    border: 1px solid #ccc;
+                    border-radius: 5px;
+                    padding: 15px;
+                    background: #f9f9f9;
+                    margin-bottom: 15px;
+                    font-size: 12px;
+                }
+                
+                .terms-box h3 {
+                    color: #ff0000;
+                    border-bottom: 1px solid #ddd;
+                    padding-bottom: 8px;
+                    margin: 0 0 10px 0;
+                    font-size: 16px;
+                }
+                
+                .comprovante-footer {
+                    text-align: center;
+                    margin-top: 20px;
+                    padding-top: 15px;
+                    border-top: 2px dashed #000;
+                    font-size: 12px;
+                    color: #666;
+                }
+                
+                .assinatura {
+                    margin-top: 30px;
+                }
+                
+                .assinatura-line {
+                    width: 300px;
+                    border-top: 1px solid #000;
+                    margin: 15px auto 5px auto;
+                    padding-top: 5px;
+                    text-align: center;
+                }
+                
+                @media print {
+                    body {
+                        padding: 0;
+                    }
+                    
+                    .comprovante {
+                        border: none;
+                        padding: 15px;
+                    }
+                }
+            </style>
+        </head>
+        <body>
+            ${criarComprovanteHTML(agendamentoTemporario)}
+            <script>
+                // Aguardar carregamento e imprimir
+                window.onload = function() {
+                    setTimeout(function() {
+                        window.print();
+                        setTimeout(function() {
+                            window.close();
+                        }, 500);
+                    }, 500);
+                };
+            <\/script>
+        </body>
+        </html>
+    `);
+    
+    janelaImpressao.document.close();
+}
+
+// Função para salvar e imprimir
+function salvarEImprimir() {
+    // Primeiro salva
+    salvarAgendamento();
+    
+    // Depois imprime o último agendamento salvo
+    if (agendamentos.length > 0) {
+        const ultimoAgendamento = agendamentos[agendamentos.length - 1];
+        setTimeout(() => {
+            imprimirCliente(ultimoAgendamento.id);
+        }, 300);
+    }
+}
+
+// Função para verificar se está atrasado
+function verificarAtraso(dataPrevisao, horarioPrevisao) {
+    const agora = new Date();
+    const [dia, mes, ano] = dataPrevisao.split('/');
+    const [hora, minuto] = horarioPrevisao.split(':');
+    
+    const dataHoraPrevisao = new Date(ano, mes - 1, dia, hora, minuto);
+    
+    return agora > dataHoraPrevisao;
+}
+
+// Função para carregar agendamentos na tabela
+function carregarAgendamentos() {
+    const tbody = document.getElementById('listaAgendamentos');
+    tbody.innerHTML = '';
+    
+    agendamentos.forEach(agendamento => {
+        const tr = document.createElement('tr');
+        
+        // Verificar se está atrasado
+        const estaAtrasado = agendamento.status !== 'concluido' && 
+                            agendamento.entregaReal === '' && 
+                            verificarAtraso(agendamento.dataPrevisao, agendamento.horarioPrevisao);
+        
+        if (estaAtrasado) {
+            tr.classList.add('atrasado-row');
+        }
+        
+        // Determinar a classe de status
+        let statusClass = '';
+        let statusText = '';
+        switch(agendamento.status) {
+            case 'agendado':
+                statusClass = 'agendado';
+                statusText = 'Agendado';
+                break;
+            case 'andamento':
+                statusClass = 'andamento';
+                statusText = 'Em andamento';
+                break;
+            case 'concluido':
+                statusClass = 'concluido';
+                statusText = 'Concluído';
+                break;
+        }
+        
+        tr.innerHTML = `
+            <td>
+                <strong>${agendamento.cliente}</strong><br>
+                <small>${agendamento.telefone}</small>
+            </td>
+            <td>${agendamento.veiculo}</td>
+            <td>
+                <span class="time-info">${agendamento.dataEntrada}</span>
+                <span class="time-info">${agendamento.horaEntrada}</span>
+            </td>
+            <td>
+                <span class="time-info previsao-time">
+                    ${agendamento.dataPrevisao} ${agendamento.horarioPrevisao}
+                    ${estaAtrasado ? '<span class="atraso-indicator">ATRASADO</span>' : ''}
+                </span>
+            </td>
+            <td>
+                ${agendamento.entregaReal ? 
+                    `<span class="time-info actual-time">${agendamento.entregaReal.replace(' ', ' - ')}</span>` : 
+                    '<span class="time-info">-</span>'
+                }
+            </td>
+            <td>
+                <span class="status ${statusClass} ${estaAtrasado ? 'atrasado' : ''}">
+                    ${statusText}
+                    ${estaAtrasado ? '<span class="atraso-indicator">!</span>' : ''}
+                </span>
+            </td>
+            <td class="no-print">
+                <div class="actions">
+                    <button class="btn btn-small btn-edit" onclick="editarAgendamento(${agendamento.id})">Editar</button>
+                    ${agendamento.status !== 'concluido' ? 
+                        `<button class="btn btn-small btn-complete" onclick="marcarConcluido(${agendamento.id})">Concluir</button>` : 
+                        ''
+                    }
+                    <button class="btn btn-small btn-print" onclick="imprimirCliente(${agendamento.id})">🖨️ Imprimir</button>
+                </div>
+            </td>
+        `;
+        
+        tbody.appendChild(tr);
+    });
+}
+
+// Função para salvar novo agendamento
+function salvarAgendamento() {
+    const dataEntrada = document.getElementById('dataEntrada').value;
+    const horaEntrada = document.getElementById('horaEntrada').value;
+    const dataPrevisao = document.getElementById('dataPrevisao').value;
+    const horarioPrevisao = document.getElementById('horarioPrevisao').value;
+    const entregaReal = document.getElementById('entregaReal').value;
+    
+    // Validar campos obrigatórios
+    if (!document.getElementById('clienteNome').value) {
+        alert('Por favor, preencha o nome do cliente!');
+        return;
+    }
+    
+    // Converter datas para formato brasileiro
+    const dataEntradaBR = dataEntrada ? formatarDataBR(dataEntrada) : '';
+    const dataPrevisaoBR = dataPrevisao ? formatarDataBR(dataPrevisao) : '';
+    const entregaRealBR = entregaReal ? formatarDataHoraBR(entregaReal) : '';
+    
+    // Data do agendamento (agora)
+    const dataHoraAtual = new Date();
+    const dataAgendamento = `${dataHoraAtual.toLocaleDateString('pt-BR')} ${dataHoraAtual.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}`;
+    
+    const novoAgendamento = {
+        id: agendamentos.length + 1,
+        cliente: document.getElementById('clienteNome').value,
+        telefone: document.getElementById('clienteTelefone').value,
+        endereco: `${document.getElementById('clienteRua').value}, ${document.getElementById('clienteNumero').value} - ${document.getElementById('clienteBairro').value}`,
+        veiculo: `${document.getElementById('veiculoMarca').value} • ${document.getElementById('veiculoModelo').value} • ${document.getElementById('veiculoAno').value} • ${document.getElementById('veiculoCor').value}`,
+        servico: document.getElementById('servicoDescricao').value,
+        dataEntrada: dataEntradaBR,
+        horaEntrada: horaEntrada,
+        dataPrevisao: dataPrevisaoBR,
+        horarioPrevisao: horarioPrevisao,
+        entregaReal: entregaRealBR,
+        status: document.getElementById('status').value,
+        pagamento: document.getElementById('pagamentoForma').value,
+        valor: document.getElementById('valor').value,
+        observacoes: document.getElementById('observacoes').value,
+        dataAgendamento: dataAgendamento
+    };
+    
+    agendamentos.push(novoAgendamento);
+    carregarAgendamentos();
+    limparFormulario();
+    
+    alert(`Agendamento #${novoAgendamento.id} salvo com sucesso!`);
+}
+
+// Funções auxiliares para formatação de datas
+function formatarDataBR(dataISO) {
+    if (!dataISO) return '';
+    const [ano, mes, dia] = dataISO.split('-');
+    return `${dia}/${mes}/${ano}`;
+}
+
+function formatarDataHoraBR(dataHoraISO) {
+    if (!dataHoraISO) return '';
+    const [data, hora] = dataHoraISO.split('T');
+    const [ano, mes, dia] = data.split('-');
+    const horaFormatada = hora.substring(0, 5);
+    return `${dia}/${mes}/${ano} ${horaFormatada}`;
+}
+
+// Função para editar agendamento
+function editarAgendamento(id) {
+    const agendamento = agendamentos.find(a => a.id === id);
+    
+    if (agendamento) {
+        // Preencher formulário com dados do agendamento
+        document.getElementById('clienteNome').value = agendamento.cliente;
+        document.getElementById('clienteTelefone').value = agendamento.telefone;
+        
+        // Extrair endereço
+        if (agendamento.endereco.includes(',')) {
+            const enderecoParts = agendamento.endereco.split(',');
+            document.getElementById('clienteRua').value = enderecoParts[0].trim();
+            const resto = enderecoParts[1].split('-');
+            document.getElementById('clienteNumero').value = resto[0].trim();
+            document.getElementById('clienteBairro').value = resto.length > 1 ? resto[1].trim() : '';
+        }
+        
+        // Extrair dados do veículo
+        const veiculoParts = agendamento.veiculo.split(' • ');
+        document.getElementById('veiculoMarca').value = veiculoParts[0] || '';
+        document.getElementById('veiculoModelo').value = veiculoParts[1] || '';
+        document.getElementById('veiculoAno').value = veiculoParts[2] || '';
+        document.getElementById('veiculoCor').value = veiculoParts[3] || '';
+        
+        document.getElementById('servicoDescricao').value = agendamento.servico;
+        
+        // Converter datas para formato do input
+        const dataEntradaISO = agendamento.dataEntrada.split('/').reverse().join('-');
+        document.getElementById('dataEntrada').value = dataEntradaISO;
+        document.getElementById('horaEntrada').value = agendamento.horaEntrada;
+        
+        const dataPrevisaoISO = agendamento.dataPrevisao.split('/').reverse().join('-');
+        document.getElementById('dataPrevisao').value = dataPrevisaoISO;
+        document.getElementById('horarioPrevisao').value = agendamento.horarioPrevisao;
+        
+        document.getElementById('status').value = agendamento.status;
+        
+        if (agendamento.entregaReal) {
+            const [data, hora] = agendamento.entregaReal.split(' ');
+            const dataISO = data.split('/').reverse().join('-');
+            document.getElementById('entregaReal').value = `${dataISO}T${hora}`;
+        }
+        
+        document.getElementById('pagamentoForma').value = agendamento.pagamento;
+        document.getElementById('valor').value = agendamento.valor;
+        document.getElementById('observacoes').value = agendamento.observacoes || '';
+        
+        alert(`Editando agendamento de ${agendamento.cliente}`);
+    }
+}
+
+// Função para marcar como concluído
+function marcarConcluido(id) {
+    const agendamento = agendamentos.find(a => a.id === id);
+    
+    if (agendamento) {
+        const agora = new Date();
+        const dataAtual = agora.toLocaleDateString('pt-BR');
+        const horaAtual = agora.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+        
+        const confirmacao = confirm(`Marcar agendamento de ${agendamento.cliente} como CONCLUÍDO?\n\nData/hora atual: ${dataAtual} ${horaAtual}`);
+        
+        if (confirmacao) {
+            agendamento.status = 'concluido';
+            agendamento.entregaReal = `${dataAtual} ${horaAtual}`;
+            carregarAgendamentos();
+            
+            // Perguntar se deseja imprimir o comprovante
+            if (confirm('Agendamento marcado como concluído!\n\nDeseja imprimir o comprovante?')) {
+                imprimirCliente(agendamento.id);
+            }
+        }
+    }
+}
+
+// Função para limpar formulário
+function limparFormulario() {
+    const hoje = new Date().toISOString().split('T')[0];
+    const agora = new Date();
+    const horaEntrada = agora.toTimeString().substring(0,5);
+    const previsao = new Date(agora.getTime() + 3 * 60 * 60 * 1000);
+    const horarioPrevisao = previsao.toTimeString().substring(0,5);
+    const amanha = new Date(agora.getTime() + 24 * 60 * 60 * 1000);
+    const amanhaISO = amanha.toISOString().substring(0,16);
+    
+    document.getElementById('clienteNome').value = '';
+    document.getElementById('clienteTelefone').value = '';
+    document.getElementById('clienteRua').value = '';
+    document.getElementById('clienteNumero').value = '';
+    document.getElementById('clienteBairro').value = '';
+    document.getElementById('veiculoMarca').value = '';
+    document.getElementById('veiculoModelo').value = '';
+    document.getElementById('veiculoAno').value = '';
+    document.getElementById('veiculoCor').value = '';
+    document.getElementById('servicoDescricao').value = '';
+    document.getElementById('dataEntrada').value = hoje;
+    document.getElementById('horaEntrada').value = horaEntrada;
+    document.getElementById('dataPrevisao').value = hoje;
+    document.getElementById('horarioPrevisao').value = horarioPrevisao;
+    document.getElementById('status').value = 'agendado';
+    document.getElementById('entregaReal').value = amanhaISO;
+    document.getElementById('pagamentoForma').value = 'Dinheiro';
+    document.getElementById('valor').value = '';
+    document.getElementById('observacoes').value = '';
+}
+
+// Carregar agendamentos quando a página carregar
+document.addEventListener('DOMContentLoaded', carregarAgendamentos);
+
+// Configurar datas padrão
+window.onload = function() {
+    limparFormulario();
+};
+</script>
+
+</body>
+</html>
